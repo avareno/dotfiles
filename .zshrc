@@ -96,3 +96,6 @@ export SDKMAN_DIR="$HOME/.sdkman"
 
 export TERM=xterm-256color
 export HF_HUB_DISABLE_XET=1
+
+# Machine-local settings and secrets (not tracked in git)
+[[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
