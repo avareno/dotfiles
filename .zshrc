@@ -95,3 +95,4 @@ export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
 export TERM=xterm-256color
+export HF_HUB_DISABLE_XET=1
