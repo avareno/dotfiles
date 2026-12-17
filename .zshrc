@@ -50,7 +50,7 @@ bindkey "^[[A" history-substring-search-up  # Up arrow
 bindkey "^[[B" history-substring-search-down   # Down arrow
 
 # History
-HISTSIZE=5000
+HISTSIZE=100000
 HISTFILE=~/.zsh_history
 SAVEHIST=$HISTSIZE
 HISTDUP=erase
@@ -67,12 +67,9 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*' menu no
 zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
-export PATH=$PATH:/usr/bin
 export GDK_BACKEND=wayland
 export WEBKIT_DISABLE_COMPOSITING_MODE=1
 export __GLX_VENDOR_LIBRARY_NAME=nvidia
-export ANDROID_HOME=/opt/android-sdk
-export PATH=$ANDROID_HOME/tools/bin:$PATH
 
 
 # Aliases 
@@ -94,7 +91,6 @@ export PATH="$HOME/flutter/bin:$PATH"
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
-export TERM=xterm-256color
 export HF_HUB_DISABLE_XET=1
 
 # Machine-local settings and secrets (not tracked in git)
