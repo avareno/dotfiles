@@ -1,0 +1,47 @@
+# What the configs in this repo call directly. Official repos.
+
+# Link + shell
+base-devel
+curl
+git
+stow
+unzip
+zsh
+fzf
+
+# Hyprland session (autostart and keybinds in hyprland.lua)
+hyprland
+hyprpaper
+hypridle
+hyprshot
+xdg-desktop-portal-hyprland
+polkit-kde-agent
+network-manager-applet
+wlsunset
+rofi
+kitty
+dolphin
+brightnessctl
+playerctl
+libpulse
+gnome-calculator
+ckb-next
+qt5ct
+qt6ct
+sddm
+
+# Audio, network, bluetooth
+pipewire-alsa
+pipewire-pulse
+wireplumber
+networkmanager
+bluez
+bluez-utils
+blueman
+
+# Neovim and what its plugins need
+neovim
+ripgrep
+fd
+nodejs
+npm
