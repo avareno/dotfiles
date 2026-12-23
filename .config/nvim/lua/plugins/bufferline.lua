@@ -1,9 +1,8 @@
 return {
-    "catppuccin/bufferline.nvim",
-    after = "catppuccin",
+    "akinsho/bufferline.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
         require("bufferline").setup({
-            -- highlights = require("catppuccin.groups.integrations.bufferline").get(),
             options = {
                 hover = {
                     enabled = true,
@@ -12,9 +11,8 @@ return {
                 },
             },
         })
-        vim.keymap.set({ "n" }, "<Tab>", ":BufferLineCycleNext<CR>")
-        vim.keymap.set({ "n" }, "<S-Tab>", ":BufferLineCyclePrev<CR>")
-        -- vim.keymap.set({ "n", "v" }, "<leader>b", ":BufferLinePick<CR>")
-        vim.keymap.set({ "n", "v" }, "<leader>w", ":bd<CR>", { desc = "Close Buffer" })
+        vim.keymap.set("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next buffer" })
+        vim.keymap.set("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Previous buffer" })
+        vim.keymap.set({ "n", "v" }, "<leader>w", "<cmd>bd<cr>", { desc = "Close Buffer" })
     end,
 }

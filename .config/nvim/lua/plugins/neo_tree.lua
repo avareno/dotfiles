@@ -9,8 +9,8 @@ return {
             -- "3rd/image.nvim", -- Optional image support in preview window
         },
         config = function()
-            vim.keymap.set("n", "<C-n>", ":Neotree filesystem reveal left<CR>", {})
-            vim.keymap.set("n", "<C-m>", ":Neotree filesystem close left<CR>", {})
+            -- Not <C-m> to close: terminals send the same key for Enter
+            vim.keymap.set("n", "<C-n>", "<cmd>Neotree filesystem reveal left toggle<cr>", { desc = "File tree" })
 
             require("neo-tree").setup({
                 filesystem = {

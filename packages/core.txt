@@ -45,3 +45,12 @@ ripgrep
 fd
 nodejs
 npm
+tree-sitter-cli
+inotify-tools
+
+# C++ and CUDA (cuda itself is in hardware.txt)
+clang
+cmake
+ninja
+gdb
+nvtop

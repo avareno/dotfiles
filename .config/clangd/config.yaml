@@ -1,0 +1,25 @@
+# clangd settings for every project (C, C++ and CUDA).
+# A project's own .clangd file is added on top.
+
+# Flags only nvcc understands
+CompileFlags:
+  Remove:
+    - -forward-unknown-to-host-compiler
+    - -forward-unknown-opts
+    - --generate-code*
+    - -gencode*
+    - -arch*
+    - -rdc*
+    - --options-file*
+    - -Xcudafe*
+    - --expt-*
+    - -ccbin*
+---
+If:
+  PathMatch: .*\.(cu|cuh)
+CompileFlags:
+  Add:
+    - -xcuda
+    - -std=c++20
+    - --cuda-path=/opt/cuda
+    - -Wno-unknown-cuda-version

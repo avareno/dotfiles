@@ -1,50 +1,40 @@
+-- Highlighting and indentation from real parsers
 return {
     "nvim-treesitter/nvim-treesitter",
-    branch = "master",
+    branch = "main",
     build = ":TSUpdate",
     lazy = false,
-    priority = 1000,
     config = function()
-        local ok, configs = pcall(require, "nvim-treesitter.configs")
-        if ok then
-            configs.setup({
-                auto_install = true,
-                ensure_installed = {
-                    "lua", "javascript", "markdown", "markdown_inline",
-                    "html", "rust", "go", "php", "python", "java", "dart",
-                },
-                highlight = { enable = true },
-                indent = { enable = true },
-            })
-        else
-            -- If legacy module is missing (v1.0.0+), use pcall to safely start treesitter
-            vim.api.nvim_create_autocmd("FileType", {
-                callback = function(args)
-                    local bufnr = args.buf
-                    local ft = vim.bo[bufnr].filetype
-                    -- Only attempt to start if we have a valid filetype and a parser exists
-                    if ft and ft ~= "" then
-                        local lang = vim.treesitter.language.get_lang(ft) or ft
-                        -- Check if the parser is actually installed/available
-                        local has_parser = pcall(vim.treesitter.get_parser, bufnr, lang)
-                        if has_parser then
-                            pcall(vim.treesitter.start, bufnr, lang)
-                        end
-                    end
-                    -- Indentation is safer to set
-                    pcall(function()
-                        vim.bo[bufnr].indentexpr = "v:lua.vim.treesitter.indentexpr()"
-                    end)
-                end,
-            })
-            
-            local ts_ok, ts = pcall(require, "nvim-treesitter")
-            if ts_ok and type(ts) == "table" and ts.install then
-                ts.install({
-                    "lua", "javascript", "markdown", "markdown_inline",
-                    "html", "rust", "go", "php", "python", "java", "dart",
-                })
+        local ts = require("nvim-treesitter")
+        ts.install({
+            "c", "cpp", "cuda", "cmake", "make",
+            "python", "lua", "rust", "go", "java", "dart", "php",
+            "html", "css", "javascript", "typescript", "tsx",
+            "json", "yaml", "toml", "bash", "sql",
+            "markdown", "markdown_inline",
+        })
+
+        local function start(buf, lang)
+            if not vim.api.nvim_buf_is_valid(buf) or not pcall(vim.treesitter.start, buf, lang) then
+                return
+            end
+            if vim.treesitter.query.get(lang, "indents") then
+                vim.bo[buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
             end
         end
+
+        vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("treesitter_start", { clear = true }),
+            callback = function(args)
+                local lang = vim.treesitter.language.get_lang(args.match)
+                if not lang then return end
+                if vim.treesitter.language.add(lang) then
+                    start(args.buf, lang)
+                elseif vim.tbl_contains(ts.get_available(), lang) then
+                    -- Missing parser: install it, then switch it on
+                    ts.install(lang):await(vim.schedule_wrap(function() start(args.buf, lang) end))
+                end
+            end,
+        })
     end,
 }
